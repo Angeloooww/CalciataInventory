@@ -33,8 +33,8 @@ class _SalesPageState extends State<SalesPage> {
             MaterialPageRoute(builder: (_) => const DashboardPage()));
         break;
       case 1:
-        Navigator.pushReplacement(context,
-            MaterialPageRoute(builder: (_) => const MenuPage()));
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(builder: (_) => const MenuPage()));
         break;
       case 2:
         Navigator.pushReplacement(context,
@@ -43,8 +43,8 @@ class _SalesPageState extends State<SalesPage> {
       case 3:
         break; // Already here
       case 4:
-        Navigator.pushReplacement(context,
-            MaterialPageRoute(builder: (_) => const StaffPage()));
+        Navigator.pushReplacement(
+            context, MaterialPageRoute(builder: (_) => const StaffPage()));
         break;
       case 5:
         break;
@@ -120,8 +120,7 @@ class _SalesSidebar extends StatelessWidget {
                             fontSize: 13,
                             color: Colors.black87)),
                     Text('Admin Dashboard',
-                        style:
-                            TextStyle(fontSize: 10, color: Colors.black45)),
+                        style: TextStyle(fontSize: 10, color: Colors.black45)),
                   ],
                 ),
               ],
@@ -133,10 +132,9 @@ class _SalesSidebar extends StatelessWidget {
             return GestureDetector(
               onTap: () => onSelect(i),
               child: Container(
-                margin:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 12, vertical: 10),
+                margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 decoration: BoxDecoration(
                   color: selected ? _brown : Colors.transparent,
                   borderRadius: BorderRadius.circular(8),
@@ -159,13 +157,10 @@ class _SalesSidebar extends StatelessWidget {
               ),
             );
           }),
-
-
           const Spacer(),
           Container(
             margin: const EdgeInsets.all(12),
-            padding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
@@ -188,8 +183,7 @@ class _SalesSidebar extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                             color: Colors.black87)),
                     Text('All systems operational',
-                        style:
-                            TextStyle(fontSize: 9, color: Colors.black45)),
+                        style: TextStyle(fontSize: 9, color: Colors.black45)),
                   ],
                 ),
               ],
@@ -204,8 +198,7 @@ class _SalesSidebar extends StatelessWidget {
 
 // ── Bottom nav ────────────────────────────────────────────────────────────────
 class _SalesBottomNav extends StatelessWidget {
-  const _SalesBottomNav(
-      {required this.selectedIndex, required this.onSelect});
+  const _SalesBottomNav({required this.selectedIndex, required this.onSelect});
   final int selectedIndex;
   final ValueChanged<int> onSelect;
 
@@ -333,8 +326,7 @@ class _SalesTopBar extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                             color: Colors.black87)),
                     const Text('Manager',
-                        style:
-                            TextStyle(fontSize: 10, color: Colors.black38)),
+                        style: TextStyle(fontSize: 10, color: Colors.black38)),
                   ],
                 ),
                 const SizedBox(width: 4),
@@ -375,26 +367,26 @@ class _SalesContent extends StatelessWidget {
                 const SizedBox(height: 20),
 
                 // ── Stat cards ────────────────────────────────────────
-                _SalesStatCards(),
+                const _SalesStatCards(),
                 const SizedBox(height: 20),
 
                 // ── Two column layout: Form + History ─────────────────
                 LayoutBuilder(builder: (context, constraints) {
                   final isWide = constraints.maxWidth > 600;
                   if (isWide) {
-                    return Row(
+                    return const Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(child: _RecordSalesForm()),
-                        const SizedBox(width: 16),
+                        SizedBox(width: 16),
                         Expanded(child: _SalesHistoryList()),
                       ],
                     );
                   }
-                  return Column(
+                  return const Column(
                     children: [
                       _RecordSalesForm(),
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
                       _SalesHistoryList(),
                     ],
                   );
@@ -432,15 +424,12 @@ class _SalesStatCards extends StatelessWidget {
         }
 
         // Average daily
-        final avgDaily =
-            docs.isEmpty ? 0.0 : totalAllTime / docs.length;
+        final avgDaily = docs.isEmpty ? 0.0 : totalAllTime / docs.length;
 
         // Week-over-week
         final now = DateTime.now();
-        final thisWeekStart =
-            now.subtract(Duration(days: now.weekday - 1));
-        final lastWeekStart =
-            thisWeekStart.subtract(const Duration(days: 7));
+        final thisWeekStart = now.subtract(Duration(days: now.weekday - 1));
+        final lastWeekStart = thisWeekStart.subtract(const Duration(days: 7));
 
         double thisWeekTotal = 0;
         double lastWeekTotal = 0;
@@ -465,8 +454,7 @@ class _SalesStatCards extends StatelessWidget {
 
         double wowPercent = 0;
         if (lastWeekTotal > 0) {
-          wowPercent =
-              ((thisWeekTotal - lastWeekTotal) / lastWeekTotal) * 100;
+          wowPercent = ((thisWeekTotal - lastWeekTotal) / lastWeekTotal) * 100;
         }
 
         final isPositive = wowPercent >= 0;
@@ -484,8 +472,7 @@ class _SalesStatCards extends StatelessWidget {
               _StatCard(
                 icon: Icons.attach_money,
                 label: 'Total Sales (All Time)',
-                value:
-                    '₱${totalAllTime.toStringAsFixed(2)}',
+                value: '₱${totalAllTime.toStringAsFixed(2)}',
                 sub:
                     '${docs.length} entr${docs.length == 1 ? 'y' : 'ies'} recorded',
                 valueColor: Colors.black87,
@@ -502,8 +489,7 @@ class _SalesStatCards extends StatelessWidget {
                 label: 'Week-over-Week',
                 value:
                     '${isPositive ? '+' : ''}${wowPercent.toStringAsFixed(1)}%',
-                sub:
-                    'Last 7 days, ₱${thisWeekTotal.toStringAsFixed(2)}',
+                sub: 'Last 7 days, ₱${thisWeekTotal.toStringAsFixed(2)}',
                 valueColor: isPositive
                     ? const Color(0xFF4CAF50)
                     : const Color(0xFFE53935),
@@ -555,8 +541,7 @@ class _StatCard extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(label,
-                    style: const TextStyle(
-                        fontSize: 12, color: Colors.black45),
+                    style: const TextStyle(fontSize: 12, color: Colors.black45),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis),
               ),
@@ -565,15 +550,12 @@ class _StatCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(value,
               style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: valueColor),
+                  fontSize: 22, fontWeight: FontWeight.bold, color: valueColor),
               maxLines: 1,
               overflow: TextOverflow.ellipsis),
           const SizedBox(height: 4),
           Text(sub,
-              style: const TextStyle(
-                  fontSize: 11, color: Colors.black38)),
+              style: const TextStyle(fontSize: 11, color: Colors.black38)),
         ],
       ),
     );
@@ -743,9 +725,7 @@ class _RecordSalesFormState extends State<_RecordSalesForm> {
                         size: 16, color: Colors.black38),
                     const SizedBox(width: 10),
                     Text(
-                      _selectedDate != null
-                          ? _formatDate(_selectedDate!)
-                          : '',
+                      _selectedDate != null ? _formatDate(_selectedDate!) : '',
                       style: TextStyle(
                           fontSize: 13,
                           color: _selectedDate != null
@@ -763,10 +743,9 @@ class _RecordSalesFormState extends State<_RecordSalesForm> {
             const SizedBox(height: 6),
             TextFormField(
               controller: _amountCtrl,
-              keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true),
-              style: const TextStyle(
-                  fontSize: 13, color: Colors.black87),
+              keyboardType:
+                  const TextInputType.numberWithOptions(decimal: true),
+              style: const TextStyle(fontSize: 13, color: Colors.black87),
               decoration: _inputDec('₱  0.00'),
               validator: (v) {
                 if (v == null || v.trim().isEmpty) {
@@ -786,8 +765,7 @@ class _RecordSalesFormState extends State<_RecordSalesForm> {
             TextFormField(
               controller: _notesCtrl,
               maxLines: 3,
-              style: const TextStyle(
-                  fontSize: 13, color: Colors.black87),
+              style: const TextStyle(fontSize: 13, color: Colors.black87),
               decoration: _inputDec('e.g., Busy weekend, slow day...'),
             ),
             const SizedBox(height: 20),
@@ -813,8 +791,7 @@ class _RecordSalesFormState extends State<_RecordSalesForm> {
                             strokeWidth: 2, color: Colors.white))
                     : const Text('Save Record',
                         style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600)),
+                            fontSize: 14, fontWeight: FontWeight.w600)),
               ),
             ),
           ],
@@ -825,14 +802,11 @@ class _RecordSalesFormState extends State<_RecordSalesForm> {
 
   Widget _label(String text) => Text(text,
       style: const TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-          color: Colors.black87));
+          fontSize: 12, fontWeight: FontWeight.w500, color: Colors.black87));
 
   InputDecoration _inputDec(String hint) => InputDecoration(
         hintText: hint,
-        hintStyle:
-            const TextStyle(fontSize: 13, color: Colors.black38),
+        hintStyle: const TextStyle(fontSize: 13, color: Colors.black38),
         filled: true,
         fillColor: Colors.white,
         contentPadding:
@@ -845,8 +819,7 @@ class _RecordSalesFormState extends State<_RecordSalesForm> {
             borderSide: const BorderSide(color: _borderGray)),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide:
-                const BorderSide(color: _brown, width: 1.5)),
+            borderSide: const BorderSide(color: _brown, width: 1.5)),
         errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
             borderSide: BorderSide(color: Colors.red.shade300)),
@@ -854,15 +827,26 @@ class _RecordSalesFormState extends State<_RecordSalesForm> {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// Sales History List
+// Sales History List (with its own scrollbar)
 // ═══════════════════════════════════════════════════════════════════════════════
-class _SalesHistoryList extends StatelessWidget {
+class _SalesHistoryList extends StatefulWidget {
   const _SalesHistoryList();
 
+  @override
+  State<_SalesHistoryList> createState() => _SalesHistoryListState();
+}
+
+class _SalesHistoryListState extends State<_SalesHistoryList> {
+  final ScrollController _scrollCtrl = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
+
   String _formatDate(DateTime d) {
-    const days = [
-      'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'
-    ];
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const months = [
       'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
       'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
@@ -871,13 +855,11 @@ class _SalesHistoryList extends StatelessWidget {
     return '$day, ${months[d.month - 1]} ${d.day}, ${d.year}';
   }
 
-  Future<void> _deleteRecord(
-      BuildContext context, String docId) async {
+  Future<void> _deleteRecord(BuildContext context, String docId) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         title: const Text('Delete Record',
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
         content: const Text(
@@ -886,8 +868,8 @@ class _SalesHistoryList extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel',
-                style: TextStyle(color: Colors.black54)),
+            child:
+                const Text('Cancel', style: TextStyle(color: Colors.black54)),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(context, true),
@@ -943,11 +925,9 @@ class _SalesHistoryList extends StatelessWidget {
             builder: (context, snap) {
               if (snap.hasError) {
                 return Text('Error: ${snap.error}',
-                    style: const TextStyle(
-                        color: Colors.red, fontSize: 13));
+                    style: const TextStyle(color: Colors.red, fontSize: 13));
               }
-              if (snap.connectionState ==
-                  ConnectionState.waiting) {
+              if (snap.connectionState == ConnectionState.waiting) {
                 return const Center(
                     child: Padding(
                   padding: EdgeInsets.all(24),
@@ -964,15 +944,13 @@ class _SalesHistoryList extends StatelessWidget {
                     child: Column(
                       children: [
                         Icon(Icons.receipt_long_outlined,
-                            size: 48,
-                            color: Colors.grey.shade300),
+                            size: 48, color: Colors.grey.shade300),
                         const SizedBox(height: 12),
                         Text(
                           'No sales records yet.\nUse the form to add your first entry.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                              fontSize: 13,
-                              color: Colors.grey.shade400),
+                              fontSize: 13, color: Colors.grey.shade400),
                         ),
                       ],
                     ),
@@ -980,92 +958,94 @@ class _SalesHistoryList extends StatelessWidget {
                 );
               }
 
-              return ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: docs.length,
-                separatorBuilder: (_, __) => const Divider(
-                    height: 1, color: Color(0xFFF0EBE5)),
-                itemBuilder: (context, i) {
-                  final data =
-                      docs[i].data() as Map<String, dynamic>;
-                  final ts = data['date'];
-                  DateTime? date;
-                  if (ts is Timestamp) date = ts.toDate();
-                  final amount =
-                      (data['amount'] as num? ?? 0).toDouble();
-                  final notes =
-                      data['notes'] as String? ?? '';
+              // Scrollable area with its own scrollbar
+              return ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 420),
+                child: ScrollbarTheme(
+                  data: ScrollbarThemeData(
+                    thumbColor:
+                        WidgetStateProperty.all(const Color(0xFF8B5E3C)),
+                  ),
+                  child: Scrollbar(
+                    controller: _scrollCtrl,
+                    thumbVisibility: true,
+                    thickness: 5,
+                    radius: const Radius.circular(8),
+                    child: ListView.separated(
+                      controller: _scrollCtrl,
+                      shrinkWrap: true,
+                      padding: const EdgeInsets.only(right: 12),
+                      itemCount: docs.length,
+                      separatorBuilder: (_, __) => const Divider(
+                          height: 1, color: Color(0xFFF0EBE5)),
+                      itemBuilder: (context, i) {
+                        final data = docs[i].data() as Map<String, dynamic>;
+                        final ts = data['date'];
+                        DateTime? date;
+                        if (ts is Timestamp) date = ts.toDate();
+                        final amount = (data['amount'] as num? ?? 0).toDouble();
+                        final notes = data['notes'] as String? ?? '';
 
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 12),
-                    child: Row(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
-                      children: [
-                        // Date icon
-                        const Padding(
-                          padding: EdgeInsets.only(top: 1),
-                          child: Icon(
-                              Icons.calendar_today_outlined,
-                              size: 14,
-                              color: Colors.black38),
-                        ),
-                        const SizedBox(width: 8),
-                        // Date + notes
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              // Date icon
+                              const Padding(
+                                padding: EdgeInsets.only(top: 1),
+                                child: Icon(Icons.calendar_today_outlined,
+                                    size: 14, color: Colors.black38),
+                              ),
+                              const SizedBox(width: 8),
+                              // Date + notes
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      date != null ? _formatDate(date) : '—',
+                                      style: const TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.black87),
+                                    ),
+                                    if (notes.isNotEmpty)
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 2),
+                                        child: Text(notes,
+                                            style: const TextStyle(
+                                                fontSize: 11,
+                                                color: Colors.black38),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                              // Amount
                               Text(
-                                date != null
-                                    ? _formatDate(date)
-                                    : '—',
+                                '₱${amount.toStringAsFixed(2)}',
                                 style: const TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.bold,
                                     color: Colors.black87),
                               ),
-                              if (notes.isNotEmpty)
-                                Padding(
-                                  padding:
-                                      const EdgeInsets.only(
-                                          top: 2),
-                                  child: Text(notes,
-                                      style: const TextStyle(
-                                          fontSize: 11,
-                                          color: Colors.black38),
-                                      maxLines: 1,
-                                      overflow:
-                                          TextOverflow.ellipsis),
-                                ),
+                              const SizedBox(width: 8),
+                              // Delete button
+                              GestureDetector(
+                                onTap: () =>
+                                    _deleteRecord(context, docs[i].id),
+                                child: const Icon(Icons.delete_outline,
+                                    size: 15, color: Colors.black26),
+                              ),
                             ],
                           ),
-                        ),
-                        // Amount
-                        Text(
-                          '₱${amount.toStringAsFixed(2)}',
-                          style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87),
-                        ),
-                        const SizedBox(width: 8),
-                        // Delete button
-                        GestureDetector(
-                          onTap: () =>
-                              _deleteRecord(context, docs[i].id),
-                          child: const Icon(
-                              Icons.delete_outline,
-                              size: 15,
-                              color: Colors.black26),
-                        ),
-                      ],
+                        );
+                      },
                     ),
-                  );
-                },
+                  ),
+                ),
               );
             },
           ),
